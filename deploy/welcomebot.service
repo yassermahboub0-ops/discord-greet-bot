@@ -1,0 +1,15 @@
+[Unit]
+Description=Discord welcome bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Adjust the user and paths to your server.
+User=discordbot
+WorkingDirectory=/opt/welcome-bot
+ExecStart=/opt/welcome-bot/.venv/bin/python -m welcomebot
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -22,7 +22,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env               # Windows: copy .env.example .env
 # edit .env and set DISCORD_TOKEN (and DEV_GUILD_ID while testing)
-python -m welcomebot
+python main.py
 ```
 
 The database and its tables are created automatically on first start.
@@ -121,6 +121,17 @@ then **Edit layer**, **Show / hide layer** or choose a font.
 
 The SQLite file holds all settings and uploaded images, so it **must live on a
 persistent disk**. Run only one instance per token.
+
+### Bot-Hosting (bot-hosting.net)
+
+1. **New deployment → Application → Python**, source **GitHub**. Click **Connect GitHub**
+   (needed for a private repository), pick `discord-greet-bot`, branch `main`.
+2. **Environment**: add `DISCORD_TOKEN` and check **Secret**. No `.env` file is needed.
+3. **Startup**: entry file `main.py` (the default). Python 3.14 works.
+4. Start it, then look for `Logged in as ...` in the console.
+
+Settings are saved in `data/welcome.db` inside the deployment. Pulling new commits keeps
+it; do not delete the `data` folder, and download a copy now and then as a backup.
 
 ### Railway (or any Docker host with a volume)
 
